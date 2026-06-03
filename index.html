@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Llave — Asistente Inmobiliario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PANTALLA 1: BIENVENIDA -->
+  <div id="screen-welcome" class="screen screen-welcome">
+    <div class="welcome-top">
+      <div class="welcome-logo-card">
+        <img src="LOGO.jpeg" alt="Llave" class="welcome-logo-img">
+      </div>
+      <h1 class="welcome-title">Bienvenido a Llave</h1>
+      <p class="welcome-desc">Tu asistente de voz para búsqueda inmobiliaria. Habla naturalmente y encontraremos tu propiedad ideal.</p>
+    </div>
+    <div class="welcome-spacer"></div>
+    <div class="welcome-bottom">
+      <button id="btn-start" class="btn-gradient btn-large" onclick="startConversation()">
+        <span class="btn-mic-bubble">
+          <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3" fill="white"/>
+            <path d="M5 10a7 7 0 0 0 14 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <line x1="12" y1="17" x2="12" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="9" y1="21" x2="15" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Hablar ahora
+      </button>
+      <button class="btn-explore" onclick="exploreWithoutVoice()">Explorar sin voz</button>
+      <p class="welcome-hint">Presiona el micrófono y dinos qué buscas</p>
+      <a href="documentacion.html" target="_blank" class="btn-docs">
+        <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Ver documentación
+      </a>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2: ESCUCHA ACTIVA -->
+  <div id="screen-listening" class="screen screen-listening" style="display:none">
+    <header class="listen-header">
+      <div class="listen-header-left">
+        <div class="listen-logo-wrap">
+          <img src="LOGO.jpeg" alt="Llave" class="listen-logo">
+        </div>
+        <div class="listen-header-info">
+          <span class="listen-status-text" id="listen-status">Escuchando...</span>
+          <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span class="live-text">En vivo</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-close" onclick="closeListening()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.5" width="18" height="18">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="listen-body">
+      <div class="question-card" aria-live="polite">
+        <p id="current-question" class="question-card-text">"¿En qué puedo ayudarte?"</p>
+      </div>
+      <p class="question-label">El asistente pregunta</p>
+
+      <div class="waveform-wrap" onclick="toggleMic()" role="button" aria-label="Toca para hablar" title="Toca para hablar">
+        <div class="waveform" id="waveform">
+          <span class="wbar" style="height:45px;--delay:0.00s"></span>
+          <span class="wbar" style="height:72px;--delay:0.10s"></span>
+          <span class="wbar" style="height:58px;--delay:0.20s"></span>
+          <span class="wbar" style="height:88px;--delay:0.05s"></span>
+          <span class="wbar" style="height:64px;--delay:0.15s"></span>
+          <span class="wbar" style="height:50px;--delay:0.25s"></span>
+          <span class="wbar" style="height:80px;--delay:0.08s"></span>
+          <span class="wbar" style="height:68px;--delay:0.18s"></span>
+          <span class="wbar" style="height:82px;--delay:0.12s"></span>
+          <span class="wbar" style="height:54px;--delay:0.22s"></span>
+          <span class="wbar" style="height:74px;--delay:0.06s"></span>
+          <span class="wbar" style="height:42px;--delay:0.28s"></span>
+        </div>
+        <button class="btn-mic-toggle" id="btn-mic-toggle" onclick="event.stopPropagation();toggleMic()" aria-label="Activar micrófono">
+          <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3" fill="white"/>
+            <path d="M5 10a7 7 0 0 0 14 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <line x1="12" y1="17" x2="12" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="9" y1="21" x2="15" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="text-input-row">
+        <input type="text" id="text-input" class="text-input"
+               placeholder="Toca para hablar o escribe aquí..."
+               oninput="onTextInput()"
+               onkeydown="handleTextKeydown(event)"
+               autocomplete="off" autocorrect="off" spellcheck="false">
+        <button class="btn-send" id="btn-send" onclick="submitTextInput()" style="display:none" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+            <path d="M22 2L11 13" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 2L15 22l-4-9-9-4 20-7z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="mic-hint">Habla con claridad cerca del micrófono</p>
+    </div>
+  </div>
+
+  <!-- PANTALLA 3: CONFIRMACIÓN / RESUMEN -->
+  <div id="screen-confirm" class="screen screen-confirm" style="display:none">
+    <div class="confirm-scroll">
+      <div class="confirm-header-row">
+        <div class="confirm-logo-wrap">
+          <img src="LOGO.jpeg" alt="Llave" class="confirm-logo">
+        </div>
+        <div class="confirm-header-text">
+          <h1 class="confirm-title">Resumen de<br>búsqueda</h1>
+          <p class="confirm-subtitle">Verifica que la información sea correcta</p>
+        </div>
+      </div>
+
+      <div class="summary-table" id="summary-table"></div>
+
+      <div class="all-done-card">
+        <div class="all-done-icon">
+          <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+            <path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="all-done-text">
+          <strong>Todo listo</strong>
+          <p id="all-done-desc">Hemos entendido tus preferencias. Al confirmar, buscaremos propiedades que coincidan con tu criterio.</p>
+        </div>
+      </div>
+
+      <button class="btn-gradient btn-large btn-block" onclick="confirmSearch()">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
+          <path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Confirmar búsqueda
+      </button>
+      <button class="btn-edit-link" onclick="editPreferences()">Editar preferencias</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 4: FALLBACK -->
+  <div id="screen-fallback" class="screen screen-fallback" style="display:none">
+    <div class="fallback-scroll">
+      <h1 class="fallback-title" id="fallback-message">No logré captar bien tu solicitud, pero no te preocupes, estoy aquí para ayudarte.</h1>
+      <p class="fallback-subtitle">Selecciona una categoría para continuar tu búsqueda</p>
+
+      <div class="cat-list">
+        <button class="cat-btn" onclick="selectArea('buscar')">
+          <span class="cat-icon" style="background:#2563EB">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="9,22 9,12 15,12 15,22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="cat-name">Tipo de propiedad</span>
+          <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.5" width="18" height="18"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <button class="cat-btn" onclick="selectArea('buscar')">
+          <span class="cat-icon" style="background:#7C3AED">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="10" r="3" stroke="white" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="cat-name">Ubicación</span>
+          <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.5" width="18" height="18"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <button class="cat-btn" onclick="selectArea('buscar')">
+          <span class="cat-icon" style="background:#059669">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+              <line x1="12" y1="1" x2="12" y2="23" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="cat-name">Presupuesto</span>
+          <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.5" width="18" height="18"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <button class="cat-btn" onclick="selectArea('buscar')">
+          <span class="cat-icon" style="background:#EA580C">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+              <path d="M2 7h20v11a2 2 0 01-2 2H4a2 2 0 01-2-2V7z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M2 7l2-4h16l2 4" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="2" y1="11" x2="22" y2="11" stroke="white" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="cat-name">Habitaciones y baños</span>
+          <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.5" width="18" height="18"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <button class="cat-btn" onclick="selectArea('buscar')">
+          <span class="cat-icon" style="background:#DB2777">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+              <rect x="3" y="4" width="18" height="18" rx="2" stroke="white" stroke-width="2"/>
+              <line x1="16" y1="2" x2="16" y2="6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <line x1="8" y1="2" x2="8" y2="6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <line x1="3" y1="10" x2="21" y2="10" stroke="white" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="cat-name">Fecha de mudanza</span>
+          <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.5" width="18" height="18"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="agent-card">
+        <h3 class="agent-title">¿Necesitas ayuda personalizada?</h3>
+        <p class="agent-desc">Conéctate con uno de nuestros agentes expertos que te guiará paso a paso.</p>
+        <button class="btn-agent" onclick="contactAdvisor()">
+          <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14l-.08 2.92z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Conectar con agente
+        </button>
+      </div>
+
+      <p class="fallback-bottom">Estamos aquí para ayudarte en cada paso</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

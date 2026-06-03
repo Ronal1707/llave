@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Documentación — Llave Asistente Inmobiliario</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --blue:    #2563EB;
+      --teal:    #10B981;
+      --navy:    #0F172A;
+      --gray:    #64748B;
+      --light:   #F1F5F9;
+      --border:  #E2E8F0;
+      --white:   #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── Contenedor principal ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 40px 60px;
+      background: var(--white);
+    }
+
+    /* ── Portada ── */
+    .cover {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #1D4ED8 100%);
+      border-radius: 16px;
+      padding: 52px 48px;
+      color: white;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 70%);
+      top: -80px; right: -60px;
+    }
+    .cover-tag {
+      display: inline-block;
+      background: rgba(16,185,129,0.25);
+      border: 1px solid rgba(16,185,129,0.5);
+      color: #6EE7B7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .cover h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .cover h1 span { color: #6EE7B7; }
+    .cover p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 32px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .cover-meta-item { display: flex; flex-direction: column; gap: 3px; }
+    .cover-meta-item .label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+    .cover-meta-item .value { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.9); }
+
+    /* ── Secciones ── */
+    section { margin-bottom: 44px; }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .section-num {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-line {
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--teal) 50%, transparent 100%);
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    p { color: var(--gray); line-height: 1.75; margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Tarjetas de pantallas ── */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .screen-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .screen-card-header {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .screen-card-header .icon {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .screen-card-header h3 { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .screen-card-header .badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 50px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+    .screen-card-body { padding: 0 18px 16px; }
+    .screen-card-body p { font-size: 13px; margin-bottom: 8px; }
+    .screen-card-body ul { padding-left: 16px; }
+    .screen-card-body li { font-size: 13px; color: var(--gray); margin-bottom: 4px; }
+    .screen-card-body li strong { color: var(--navy); }
+
+    /* Colores de las pantallas */
+    .s1 .screen-card-header { background: #F0FDF4; }
+    .s1 .screen-card-header .icon { background: #DCFCE7; }
+    .s2 .screen-card-header { background: #EFF6FF; }
+    .s2 .screen-card-header .icon { background: #DBEAFE; }
+    .s3 .screen-card-header { background: #F0FDFA; }
+    .s3 .screen-card-header .icon { background: #CCFBF1; }
+    .s4 .screen-card-header { background: #FFF7ED; }
+    .s4 .screen-card-header .icon { background: #FFEDD5; }
+
+    /* ── Diagrama de flujo ── */
+    .flow-diagram {
+      background: var(--light);
+      border-radius: 14px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .flow-step-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+    }
+    .flow-dot {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .flow-line {
+      width: 2px;
+      flex: 1;
+      min-height: 28px;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--teal) 100%);
+      margin: 4px 0;
+      opacity: 0.35;
+    }
+    .flow-step-right { padding-top: 6px; padding-bottom: 20px; }
+    .flow-step-right h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .flow-step-right p { font-size: 13px; margin-bottom: 0; }
+
+    .flow-branch {
+      display: flex;
+      gap: 12px;
+      margin-left: 54px;
+      margin-bottom: 20px;
+    }
+    .flow-branch-box {
+      flex: 1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+    }
+    .flow-branch-box.yes { border-color: #6EE7B7; background: #F0FDFA; }
+    .flow-branch-box.no  { border-color: #FCA5A5; background: #FFF5F5; }
+    .flow-branch-box .branch-tag {
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 5px;
+      display: block;
+    }
+    .flow-branch-box.yes .branch-tag { color: var(--teal); }
+    .flow-branch-box.no  .branch-tag { color: #DC2626; }
+    .flow-branch-box p { font-size: 12px; margin: 0; }
+
+    /* ── Flujos de conversación ── */
+    .flows-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .flow-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .flow-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--light);
+    }
+    .flow-card-head .emoji { font-size: 20px; }
+    .flow-card-head h4 { font-size: 14px; font-weight: 700; color: var(--navy); flex: 1; }
+    .flow-card-head .steps-count {
+      font-size: 11px; font-weight: 700;
+      color: var(--blue);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 50px;
+      padding: 3px 10px;
+    }
+    .flow-card-body { padding: 14px 18px; }
+    .steps-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pill .arrow { color: var(--blue); font-size: 10px; }
+
+    /* ── Fallback ── */
+    .fallback-box {
+      border: 1.5px solid #FED7AA;
+      border-radius: 14px;
+      background: #FFF7ED;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .fallback-box h4 { font-size: 14px; font-weight: 700; color: #9A3412; margin-bottom: 8px; }
+    .fallback-box p  { font-size: 13px; color: #78350F; margin: 0; }
+
+    .fallback-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cat-pill {
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* ── Componentes técnicos ── */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .tech-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .tech-card .tech-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+    .tech-card h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .tech-card p  { font-size: 12px; margin: 0; }
+
+    /* ── Input dual ── */
+    .dual-input {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .input-card {
+      border-radius: 12px;
+      padding: 18px;
+      border: 1.5px solid var(--border);
+    }
+    .input-card.voice { border-color: #BFDBFE; background: #EFF6FF; }
+    .input-card.text  { border-color: #BBF7D0; background: #F0FDF4; }
+    .input-card h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .input-card ol { padding-left: 16px; }
+    .input-card li { font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+
+    /* ── Tabla de resumen ── */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+    .summary-table th {
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 11px 16px;
+      text-align: left;
+    }
+    .summary-table td {
+      padding: 10px 16px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      color: var(--gray);
+    }
+    .summary-table td:first-child { font-weight: 600; color: var(--navy); }
+    .summary-table tr:last-child td { border-bottom: none; }
+    .summary-table tr:nth-child(even) td { background: #F8FAFC; }
+
+    /* ── Nota de pie ── */
+    .footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer p { font-size: 12px; color: #94A3B8; margin: 0; }
+    .footer .logo-text { font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
+    .footer .logo-text span { color: var(--blue); }
+
+    /* ── Imprimir / PDF ── */
+    @media print {
+      body { background: white; }
+      .page { padding: 20px 30px 40px; }
+      .cover { border-radius: 10px; }
+      section { page-break-inside: avoid; }
+      .screens-grid { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- PORTADA -->
+  <div class="cover">
+    <div class="cover-tag">Documentación del Proyecto</div>
+    <h1>Llave — <span>Asistente</span><br>Inmobiliario con IA</h1>
+    <p>Interfaz conversacional de voz y texto para la agencia Reinmobiliaria SAS. Permite a los clientes buscar inmuebles, publicar propiedades y solicitar asesorías usando lenguaje natural.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="label">Tecnología</span>
+        <span class="value">HTML · CSS · JavaScript</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="label">Pantallas</span>
+        <span class="value">4 vistas principales</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="label">Flujos</span>
+        <span class="value">5 servicios disponibles</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="label">Input</span>
+        <span class="value">Voz + Texto escrito</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. QUÉ ES -->
+  <section>
+    <h2><span class="section-num">1</span> ¿Qué es Llave?</h2>
+    <div class="section-line"></div>
+    <p><strong style="color:#0F172A">Llave</strong> es un chatbot web diseñado para la agencia inmobiliaria <strong style="color:#0F172A">Reinmobiliaria SAS</strong>. Su función es atender a los clientes de forma automática, recolectar la información que necesita el asesor humano y redirigir cada caso al área correcta.</p>
+    <p>El asistente combina <strong style="color:#0F172A">reconocimiento de voz</strong> (el cliente habla y la app transcribe lo que dice en tiempo real) con un <strong style="color:#0F172A">campo de texto</strong> (el cliente puede escribir si prefiere o si el micrófono no está disponible). Ambas opciones producen el mismo resultado.</p>
+    <p>No requiere instalación: funciona directamente en el navegador web (Chrome recomendado) sin aplicaciones externas.</p>
+  </section>
+
+  <!-- 2. PANTALLAS -->
+  <section>
+    <h2><span class="section-num">2</span> Pantallas de la interfaz</h2>
+    <div class="section-line"></div>
+    <div class="screens-grid">
+
+      <div class="screen-card s1">
+        <div class="screen-card-header">
+          <div class="icon">🏠</div>
+          <h3>Pantalla de Bienvenida</h3>
+          <span class="badge">Pantalla 1</span>
+        </div>
+        <div class="screen-card-body">
+          <p>Es la primera pantalla que ve el usuario. Tiene fondo claro con el logo de Llave en una tarjeta blanca.</p>
+          <ul>
+            <li><strong>Botón "Hablar ahora"</strong> — inicia la conversación por voz</li>
+            <li><strong>Botón "Explorar sin voz"</strong> — abre la app en modo texto</li>
+            <li>Descripción breve del asistente</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="screen-card s2">
+        <div class="screen-card-header">
+          <div class="icon">🎙️</div>
+          <h3>Pantalla de Escucha Activa</h3>
+          <span class="badge">Pantalla 2</span>
+        </div>
+        <div class="screen-card-body">
+          <p>Pantalla principal de conversación. El asistente muestra su pregunta y el usuario responde.</p>
+          <ul>
+            <li><strong>Tarjeta azul</strong> — muestra la pregunta del asistente</li>
+            <li><strong>Barras de audio</strong> — visualización animada del micrófono</li>
+            <li><strong>Campo de texto</strong> — transcripción en vivo o escritura manual</li>
+            <li>Botón de envío y botón de micrófono</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="screen-card s3">
+        <div class="screen-card-header">
+          <div class="icon">✅</div>
+          <h3>Pantalla de Confirmación</h3>
+          <span class="badge">Pantalla 3</span>
+        </div>
+        <div class="screen-card-body">
+          <p>Al terminar el flujo, se muestra un resumen de toda la información recolectada.</p>
+          <ul>
+            <li><strong>Tabla de resumen</strong> — cada dato ingresado por el usuario</li>
+            <li><strong>Tarjeta "Todo listo"</strong> — confirma que la solicitud fue entendida</li>
+            <li><strong>Botón confirmar</strong> — finaliza y vuelve al inicio</li>
+            <li>Opción de "Editar preferencias" si algo está mal</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="screen-card s4">
+        <div class="screen-card-header">
+          <div class="icon">🔄</div>
+          <h3>Pantalla Fallback</h3>
+          <span class="badge">Pantalla 4</span>
+        </div>
+        <div class="screen-card-body">
+          <p>Aparece cuando el asistente no entiende lo que dijo o escribió el usuario.</p>
+          <ul>
+            <li><strong>Mensaje amigable</strong> — "no te preocupes, estoy aquí"</li>
+            <li><strong>Categorías con íconos</strong> — el usuario elige con un toque</li>
+            <li><strong>Tarjeta del agente</strong> — conexión con asesor humano</li>
+            <li>Se activa tras 1 intento fallido; tras 2, ofrece el agente</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. FLUJO GENERAL -->
+  <section>
+    <h2><span class="section-num">3</span> Flujo general de la conversación</h2>
+    <div class="section-line"></div>
+    <div class="flow-diagram">
+
+      <div class="flow-step">
+        <div class="flow-step-left">
+          <div class="flow-dot">1</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-step-right">
+          <h4>Usuario llega a la app</h4>
+          <p>Ve la pantalla de bienvenida. Puede tocar "Hablar ahora" (activa el micrófono, el navegador pide permiso solo la primera vez) o "Explorar sin voz" (modo texto, sin micrófono).</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-step-left">
+          <div class="flow-dot">2</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-step-right">
+          <h4>El asistente saluda y escucha</h4>
+          <p>El bot dice en voz alta: <em>"Hola, soy Llave. ¿En qué puedo ayudarte hoy?"</em> y activa el micrófono. El usuario habla o escribe. Las palabras aparecen transcritas en el campo de texto en tiempo real.</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-step-left">
+          <div class="flow-dot">3</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-step-right">
+          <h4>Detección de intención</h4>
+          <p>El sistema analiza el texto del usuario buscando palabras clave (ej: "busco apartamento", "arrendar mi casa"). Identifica a cuál de los 5 servicios pertenece la solicitud.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flow-branch">
+      <div class="flow-branch-box yes">
+        <span class="branch-tag">✓ Se entendió</span>
+        <p>Inicia el flujo correspondiente: el bot hace preguntas específicas del servicio una por una, el usuario responde cada una.</p>
+      </div>
+      <div class="flow-branch-box no">
+        <span class="branch-tag">✗ No se entendió</span>
+        <p>Se activa el Fallback: muestra categorías visuales para que el usuario elija con un toque en lugar de hablar.</p>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <div class="flow-step">
+        <div class="flow-step-left">
+          <div class="flow-dot">4</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-step-right">
+          <h4>Preguntas del flujo seleccionado</h4>
+          <p>El bot hace cada pregunta del flujo en orden. El usuario responde por voz o texto. La respuesta se guarda y se pasa a la siguiente pregunta.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-left">
+          <div class="flow-dot">5</div>
+        </div>
+        <div class="flow-step-right">
+          <h4>Resumen y confirmación</h4>
+          <p>Al completar todas las preguntas, aparece la pantalla de confirmación con un resumen de la información. El usuario confirma y el proceso finaliza. Un asesor humano tomará el caso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FLUJOS DISPONIBLES -->
+  <section>
+    <h2><span class="section-num">4</span> Flujos de servicio disponibles</h2>
+    <div class="section-line"></div>
+    <p>Hay 5 flujos, cada uno recolecta datos específicos. Las preguntas se hacen de una en una en la misma pantalla.</p>
+
+    <div class="flows-list">
+
+      <div class="flow-card">
+        <div class="flow-card-head">
+          <span class="emoji">🏠</span>
+          <h4>Buscar Inmueble</h4>
+          <span class="steps-count">4 preguntas</span>
+        </div>
+        <div class="flow-card-body">
+          <div class="steps-pills">
+            <span class="pill">1 <span class="arrow">›</span> Tipo de propiedad</span>
+            <span class="pill">2 <span class="arrow">›</span> Zona o barrio</span>
+            <span class="pill">3 <span class="arrow">›</span> Presupuesto</span>
+            <span class="pill">4 <span class="arrow">›</span> Habitaciones</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-card-head">
+          <span class="emoji">📋</span>
+          <h4>Publicar Inmueble</h4>
+          <span class="steps-count">4 preguntas</span>
+        </div>
+        <div class="flow-card-body">
+          <div class="steps-pills">
+            <span class="pill">1 <span class="arrow">›</span> Nombre completo</span>
+            <span class="pill">2 <span class="arrow">›</span> Dirección</span>
+            <span class="pill">3 <span class="arrow">›</span> Tipo de inmueble</span>
+            <span class="pill">4 <span class="arrow">›</span> Cómo nos conociste</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-card-head">
+          <span class="emoji">🔧</span>
+          <h4>Mantenimiento</h4>
+          <span class="steps-count">4 preguntas</span>
+        </div>
+        <div class="flow-card-body">
+          <div class="steps-pills">
+            <span class="pill">1 <span class="arrow">›</span> Nombre completo</span>
+            <span class="pill">2 <span class="arrow">›</span> Número de cédula</span>
+            <span class="pill">3 <span class="arrow">›</span> Dirección</span>
+            <span class="pill">4 <span class="arrow">›</span> Descripción del daño</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-card-head">
+          <span class="emoji">📊</span>
+          <h4>Asesoría Contable</h4>
+          <span class="steps-count">3 preguntas</span>
+        </div>
+        <div class="flow-card-body">
+          <div class="steps-pills">
+            <span class="pill">1 <span class="arrow">›</span> Nombre completo</span>
+            <span class="pill">2 <span class="arrow">›</span> Número de cédula</span>
+            <span class="pill">3 <span class="arrow">›</span> Descripción de la consulta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-card-head">
+          <span class="emoji">⚖️</span>
+          <h4>Asesoría Jurídica</h4>
+          <span class="steps-count">3 preguntas</span>
+        </div>
+        <div class="flow-card-body">
+          <div class="steps-pills">
+            <span class="pill">1 <span class="arrow">›</span> Nombre completo</span>
+            <span class="pill">2 <span class="arrow">›</span> Número de cédula</span>
+            <span class="pill">3 <span class="arrow">›</span> Descripción de la consulta</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. SISTEMA DE FALLBACK -->
+  <section>
+    <h2><span class="section-num">5</span> Sistema de Fallback (manejo de errores)</h2>
+    <div class="section-line"></div>
+    <p>El fallback es el mecanismo que se activa cuando el asistente <strong style="color:#0F172A">no entiende</strong> lo que dijo el usuario. Está diseñado para nunca dejar al cliente bloqueado.</p>
+
+    <div class="fallback-box">
+      <h4>⚡ Primer intento fallido</h4>
+      <p>Muestra la pantalla Fallback con un mensaje amigable y 5 categorías visuales con íconos de colores. El usuario elige tocando la opción correcta en lugar de hablar. El fallbackCount sube a 1.</p>
+    </div>
+
+    <div class="fallback-box" style="border-color:#FECACA; background:#FFF5F5;">
+      <h4 style="color:#991B1B;">🚨 Segundo intento fallido</h4>
+      <p style="color:#7F1D1D;">Si el usuario vuelve a hablar y no se entiende (fallbackCount ≥ 2), el mensaje cambia a "Sigo sin poder entenderte" y aparece el botón <strong>"Conectar con agente"</strong> para transferir al asesor humano.</p>
+    </div>
+
+    <p>Las 5 categorías de la pantalla Fallback:</p>
+    <div class="fallback-categories">
+      <span class="cat-pill" style="background:#2563EB">🏠 Tipo de propiedad</span>
+      <span class="cat-pill" style="background:#7C3AED">📍 Ubicación</span>
+      <span class="cat-pill" style="background:#059669">💲 Presupuesto</span>
+      <span class="cat-pill" style="background:#EA580C">🛏️ Habitaciones y baños</span>
+      <span class="cat-pill" style="background:#DB2777">📅 Fecha de mudanza</span>
+    </div>
+  </section>
+
+  <!-- 6. ENTRADA DE VOZ Y TEXTO -->
+  <section>
+    <h2><span class="section-num">6</span> Entrada por voz y por texto</h2>
+    <div class="section-line"></div>
+    <p>Una característica clave del proyecto es que soporta <strong style="color:#0F172A">dos modos de entrada simultáneos</strong>. El usuario puede alternar entre voz y texto en cualquier momento.</p>
+
+    <div class="dual-input">
+      <div class="input-card voice">
+        <h4>🎙️ Modo Voz (Web Speech API)</h4>
+        <ol>
+          <li>El usuario toca el botón de micrófono (o el área de waveform)</li>
+          <li>El navegador activa el micrófono — <em>pide permiso solo la primera vez</em></li>
+          <li>Mientras habla, las palabras aparecen en el campo de texto en tiempo real (transcripción en vivo)</li>
+          <li>Al parar de hablar, el sistema espera 700 ms y envía la respuesta automáticamente</li>
+          <li>El micrófono se pone rojo con pulso animado cuando está activo</li>
+        </ol>
+      </div>
+      <div class="input-card text">
+        <h4>⌨️ Modo Texto (teclado)</h4>
+        <ol>
+          <li>El usuario toca el campo de texto y escribe su respuesta</li>
+          <li>Al escribir, aparece el botón de envío (flecha verde)</li>
+          <li>El usuario presiona Enter o el botón para enviar</li>
+          <li>Si el usuario empieza a escribir mientras el micrófono transcribe, el temporizador automático se cancela</li>
+          <li>Modo texto también disponible como opción desde la pantalla inicial ("Explorar sin voz")</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DETECCIÓN DE PALABRAS CLAVE -->
+  <section>
+    <h2><span class="section-num">7</span> Detección de palabras clave</h2>
+    <div class="section-line"></div>
+    <p>El sistema no usa inteligencia artificial externa. La detección de intención se hace mediante <strong style="color:#0F172A">coincidencia de palabras clave</strong> predefinidas. El texto se normaliza (minúsculas, sin tildes) antes de comparar.</p>
+
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Ejemplos de palabras que lo activan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🏠 Buscar inmueble</td>
+          <td>buscar, comprar, arriendo, alquilar, busco, necesito un apartamento, quiero una casa</td>
+        </tr>
+        <tr>
+          <td>📋 Publicar inmueble</td>
+          <td>vender, publicar, poner en venta, arrendar mi casa, mi apartamento, mi inmueble</td>
+        </tr>
+        <tr>
+          <td>🔧 Mantenimiento</td>
+          <td>daño, fuga, gotea, roto, avería, reparación, filtra, tengo un problema</td>
+        </tr>
+        <tr>
+          <td>📊 Asesoría Contable</td>
+          <td>factura, impuesto, declaración, contable, contabilidad, tributario, renta, IVA</td>
+        </tr>
+        <tr>
+          <td>⚖️ Asesoría Jurídica</td>
+          <td>contrato, cláusula, abogado, legal, jurídico, demanda, litigio</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px; font-size:12px;">El orden de verificación importa: "Publicar" se revisa antes que "Buscar" para evitar que frases como <em>"mi apartamento"</em> activen por error el flujo de búsqueda.</p>
+  </section>
+
+  <!-- 8. COMPONENTES TÉCNICOS -->
+  <section>
+    <h2><span class="section-num">8</span> Componentes técnicos</h2>
+    <div class="section-line"></div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">🌐</div>
+        <h4>Web Speech API</h4>
+        <p>API nativa del navegador Chrome para reconocimiento de voz. Una sola instancia por sesión (para que el permiso solo se pida una vez). Soporta resultados interinos (en vivo).</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🔊</div>
+        <h4>SpeechSynthesis API</h4>
+        <p>El bot habla en español colombiano (es-CO) usando la voz del sistema operativo. Velocidad 0.92x para ser más natural. Funciona sin conexión a servidores externos.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🎨</div>
+        <h4>HTML + CSS puro</h4>
+        <p>Sin frameworks. Las animaciones del waveform son 12 barras con <code>@keyframes</code> y <code>animation-delay</code> distintos. Las pantallas se muestran/ocultan con display flex/none.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">⚙️</div>
+        <h4>JavaScript vanilla</h4>
+        <p>Toda la lógica en un solo archivo app.js usando IIFE (función auto-ejecutable). Estado centralizado en el objeto <code>state</code>. Sin dependencias externas.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">📱</div>
+        <h4>Diseño Responsive</h4>
+        <p>Optimizado para móvil (max-width 460px) y escritorio. En escritorio se muestra como tarjeta flotante centrada sobre fondo degradado azul.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🛡️</div>
+        <h4>Seguridad básica</h4>
+        <p>Los datos del usuario se escapan con <code>escapeHtml()</code> antes de insertarse en el DOM para evitar XSS. No hay conexión a base de datos (prototipo funcional).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. RESUMEN VISUAL DEL FLUJO -->
+  <section>
+    <h2><span class="section-num">9</span> Resumen visual del flujo completo</h2>
+    <div class="section-line"></div>
+
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Paso</th>
+          <th>Qué ve el usuario</th>
+          <th>Qué hace el sistema</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Inicio</td>
+          <td>Pantalla de bienvenida con botón "Hablar ahora"</td>
+          <td>Crea instancia de reconocimiento de voz (una sola vez)</td>
+        </tr>
+        <tr>
+          <td>2. Saludo</td>
+          <td>Pantalla de escucha con pregunta del bot</td>
+          <td>Sintetiza voz y activa micrófono automáticamente</td>
+        </tr>
+        <tr>
+          <td>3. Respuesta usuario</td>
+          <td>Texto transcrito en tiempo real en el campo</td>
+          <td>Guarda el transcript, espera 700 ms y procesa</td>
+        </tr>
+        <tr>
+          <td>4. Identificación</td>
+          <td>Nueva pregunta aparece en la tarjeta azul</td>
+          <td>Busca palabras clave → inicia flujo → hace primera pregunta</td>
+        </tr>
+        <tr>
+          <td>5. Preguntas</td>
+          <td>Cada respuesta aparece escrita, luego la siguiente pregunta</td>
+          <td>Guarda dato → avanza al siguiente paso del flujo</td>
+        </tr>
+        <tr>
+          <td>6. Confirmación</td>
+          <td>Tabla con todos los datos ingresados</td>
+          <td>Genera resumen y lee el mensaje de confirmación</td>
+        </tr>
+        <tr>
+          <td>7. Fin</td>
+          <td>Botón "Confirmar" vuelve a la bienvenida</td>
+          <td>Reinicia el estado para una nueva conversación</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <div class="footer">
+    <p>Prototipo funcional desarrollado en HTML · CSS · JavaScript vanilla<br>
+    API nativas del navegador: Web Speech API · SpeechSynthesis API</p>
+    <div class="logo-text">Lla<span>ve</span></div>
+  </div>
+
+</div>
+
+<script>
+  // Auto-abrir diálogo de impresión para facilitar guardar como PDF
+  // Comentar esta línea si no se quiere que abra automáticamente
+  // window.addEventListener('load', function(){ window.print(); });
+</script>
+</body>
+</html>
